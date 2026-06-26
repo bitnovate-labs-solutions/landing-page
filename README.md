@@ -1,36 +1,65 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Reusable SaaS Landing Page
+
+A modern, minimalist Next.js landing page template for SaaS, PaaS, and mobile app products. Built with Next.js 16, Tailwind CSS v4, and Framer Motion.
+
+## Features
+
+- **Config-driven** — swap `src/config/product.ts` + `src/config/site.ts` for any product
+- **Mobile responsive** — fluid layouts from mobile to desktop
+- **Animated sections & cards** — scroll-triggered reveals and hover effects
+- **Hero background video** — muted autoplay with overlay
+- **Waitlist CTA** — integrated with [Loops.so](https://loops.so) via server-side API route
+- **Aura-inspired typography** — Inter + Playfair Display, light editorial aesthetic
 
 ## Getting Started
 
-First, run the development server:
-
 ```bash
+npm install
+cp .env.example .env.local
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Loops.so Setup
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+1. Create an account at [loops.so](https://loops.so)
+2. Go to **Settings → API** and copy your API key
+3. Add it to `.env.local` as `LOOPS_API_KEY`
+4. (Optional) Create a mailing list and set `LOOPS_MAILING_LIST_ID`
 
-## Learn More
+The waitlist form posts to `/api/waitlist`, which calls the Loops API server-side to keep your key secure.
 
-To learn more about Next.js, take a look at the following resources:
+## Customizing for Another Product
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+1. **Brand identity** — edit `src/config/product.ts` (name, URL, tagline, app domain)
+2. **Page copy** — edit `src/config/site.ts` (hero, features, pricing, FAQ, etc.)
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+All text is written for SaaS / app product promotion and uses `product.name` where the brand appears. To add or remove sections, edit `src/components/landing/LandingPage.tsx`.
 
-## Deploy on Vercel
+## Project Structure
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+```
+src/
+├── app/                  # Next.js App Router
+│   ├── api/waitlist/     # Loops.so integration
+│   ├── layout.tsx
+│   └── page.tsx
+├── components/
+│   ├── landing/          # Page sections
+│   └── ui/               # Reusable UI primitives
+├── config/
+│   ├── product.ts        # ← Brand name, URL, tagline (swap first)
+│   └── site.ts           # ← All section copy & structure
+└── lib/
+    ├── animations.ts     # Framer Motion variants
+    └── types.ts          # Config type definitions
+```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Tech Stack
+
+- [Next.js 16](https://nextjs.org) (App Router, TypeScript)
+- [Tailwind CSS v4](https://tailwindcss.com)
+- [Framer Motion](https://www.framer.com/motion/)
+- [Lucide React](https://lucide.dev) icons
+- [Loops.so](https://loops.so) for waitlist collection
